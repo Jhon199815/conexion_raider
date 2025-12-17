@@ -1,0 +1,205 @@
+:root{
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --text: #0f1724;
+  --accent: #2b8cff;
+  --accent-2: #6ed0ff;
+  --border: #e6e9f2;
+  --mono: "Fira Mono", "Consolas", monospace;
+  --radius: 10px;
+  --gap: 14px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(180deg, var(--bg), #eef3fb);
+  color: var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.4;
+  padding: 24px 12px;
+}
+
+.container{
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+/* Header */
+h1{
+  font-size: 1.6rem;
+  margin: 0 0 18px 0;
+  display:flex;
+  gap:10px;
+  align-items:baseline;
+  color: #0b1220;
+}
+h1 .arrow{
+  color: var(--muted);
+  font-weight:500;
+  font-size:0.95rem;
+}
+
+/* Controls area */
+.controls{
+  display:flex;
+  gap:var(--gap);
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.control-row{
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding:12px;
+  border-radius: var(--radius);
+  display:flex;
+  gap:10px;
+  align-items:center;
+  min-width:220px;
+  box-shadow: 0 4px 14px rgba(20,30,60,0.03);
+}
+.control-row label{
+  width: 76px;
+  font-weight:600;
+  color:var(--muted);
+  font-size:0.95rem;
+}
+.control-row select,
+.control-row input{
+  flex:1;
+  font-size:0.95rem;
+  padding:8px 10px;
+  border-radius:6px;
+  border: 1px solid #dfe6f2;
+  background: #fbfdff;
+  color:var(--text);
+  outline:none;
+}
+.control-row select:focus,
+.control-row input:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 4px rgba(43,140,255,0.08);
+}
+
+/* Buttons */
+button{
+  font-weight:600;
+  border: none;
+  padding:8px 14px;
+  border-radius:8px;
+  cursor:pointer;
+  background: linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:#fff;
+  box-shadow:0 6px 18px rgba(43,140,255,0.12);
+  transition: transform .08s ease, box-shadow .12s ease;
+}
+button:active{transform:translateY(1px)}
+.btn-ghost{
+  background:transparent;
+  color:var(--accent);
+  box-shadow:none;
+  border:1px solid transparent;
+}
+.btn-ghost:hover{background:rgba(43,140,255,0.06)}
+
+/* Panels (cliente / servidor) */
+.panels{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:var(--gap);
+  margin-bottom:18px;
+}
+.panel{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 8px 20px rgba(16,24,40,0.04);
+}
+.panel-header{
+  padding:12px 14px;
+  border-bottom:1px solid var(--border);
+  font-weight:700;
+  color: #0b1220;
+  background: linear-gradient(180deg, rgba(250,252,255,0.6), transparent);
+}
+.panel-content{
+  padding:12px 14px;
+  min-height:120px;
+}
+
+/* Action list and logs */
+.action-list{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-bottom:10px;
+}
+.action-item{
+  font-size:0.95rem;
+  color:var(--muted);
+}
+.message-log{
+  font-size:0.92rem;
+  color:#253040;
+  background:#fbfdff;
+  border-radius:8px;
+  padding:8px;
+  border:1px dashed #eef3fb;
+  max-height:160px;
+  overflow:auto;
+}
+
+/* States (JSON displays) */
+.states{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:var(--gap);
+  margin-bottom:18px;
+}
+.state-box{
+  background:transparent;
+  border-radius:10px;
+}
+.state-header{
+  font-weight:700;
+  color:#0b1220;
+  margin-bottom:8px;
+}
+.json-display{
+  background: #0b1220;
+  color: #dff3ff;
+  font-family: var(--mono);
+  font-size:0.95rem;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid rgba(10,20,30,0.12);
+  max-height:300px;
+  overflow:auto;
+  box-shadow: inset 0 -10px 30px rgba(0,0,0,0.04);
+}
+
+/* Direction selector layout */
+.direction-selector{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+/* Small tweaks */
+label.small{font-size:0.88rem;color:var(--muted)}
+.visually-hidden{display:none}
+
+/* Responsive */
+@media (max-width:880px){
+  .panels, .states{grid-template-columns:1fr}
+  .controls{flex-direction:column}
+  .control-row{width:100%}
+}
+
+/* Utility */
+.kv{font-weight:600;color:var(--muted);font-size:0.9rem}
